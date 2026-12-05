@@ -10,6 +10,7 @@ Generated automatically every Friday evening by a Claude Code cloud routine.
 
 ## Past reports
 
+- [2026-12-05](reports/2026-12-05.md)
 - [2026-11-28](reports/2026-11-28.md)
 - [2026-11-21](reports/2026-11-21.md)
 - [2026-11-13](reports/2026-11-13.md)

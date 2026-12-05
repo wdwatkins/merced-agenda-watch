@@ -1,5 +1,5 @@
 {
-  "lastRunDate": "2026-11-28",
+  "lastRunDate": "2026-12-05",
   "artifactUrl": "https://claude.ai/artifact/WXwRmi9EBKma5XdqFUDGCj",
   "seenAgendas": {
     "1340076": { "body": "City Council", "date": "2026-08-17", "agendaPublished": true, "cancelled": false, "reported": false },
@@ -10,7 +10,7 @@
     "1340080": { "body": "City Council", "date": "2026-10-19", "agendaPublished": true, "cancelled": false, "reported": true },
     "1340081": { "body": "City Council", "date": "2026-11-02", "agendaPublished": true, "cancelled": false, "reported": true },
     "1340082": { "body": "City Council", "date": "2026-11-16", "agendaPublished": true, "cancelled": false, "reported": true },
-    "1340083": { "body": "City Council", "date": "2026-12-07", "agendaPublished": false, "cancelled": false, "reported": false },
+    "1340083": { "body": "City Council", "date": "2026-12-07", "agendaPublished": true, "cancelled": false, "reported": true },
     "1340084": { "body": "City Council", "date": "2026-12-21", "agendaPublished": false, "cancelled": false, "reported": false },
     "1359967": { "body": "Planning Commission", "date": "2026-08-19", "agendaPublished": false, "cancelled": true, "reported": false },
     "1359969": { "body": "Planning Commission", "date": "2026-09-09", "agendaPublished": true, "cancelled": false, "reported": true },
@@ -20,11 +20,12 @@
     "1359973": { "body": "Planning Commission", "date": "2026-11-04", "agendaPublished": false, "cancelled": true, "reported": true },
     "1359974": { "body": "Planning Commission", "date": "2026-11-18", "agendaPublished": false, "cancelled": true, "reported": true },
     "1359975": { "body": "Planning Commission", "date": "2026-12-09", "agendaPublished": false, "cancelled": false, "reported": false },
+    "1470569": { "body": "Planning Commission", "date": "2026-12-16", "agendaPublished": false, "cancelled": false, "reported": false },
     "1359976": { "body": "Planning Commission", "date": "2026-12-23", "agendaPublished": false, "cancelled": false, "reported": false },
     "1445029": { "body": "Public Safety Subcommittee", "date": "2026-09-22", "agendaPublished": true, "cancelled": false, "reported": true },
     "1443436": { "body": "Public Works, Roads, and Infrastructure Subcommittee", "date": "2026-09-30", "agendaPublished": true, "cancelled": false, "reported": true },
     "1440144": { "body": "Finance and Economic Development Subcommittee", "date": "2026-09-02", "agendaPublished": true, "cancelled": false, "reported": true },
     "1460767": { "body": "Ethics and Governance Subcommittee", "date": "2026-11-17", "agendaPublished": true, "cancelled": false, "reported": true }
   },
-  "notes": "Managed by the merced-agenda-watch cloud routine. seenAgendas maps Legistar meeting ID -> {body, date, agendaPublished, cancelled, reported}. 2026-11-28 run: nothing new. Checked City Council and Planning Commission DepartmentDetail pages plus all five subcommittees; every meeting row seen (CC 1340082/1340083/1340084, PC 1359974/1359975/1359976, and the four subcommittee meetings already on record) matches state exactly, with no newly published agendas and no newly posted cancellations. CC 12/7 (1340083) and PC 12/9 (1359975) remain unpublished but within the ~21-day lookahead; CC 12/21 (1340084) and PC 12/23 (1359976) are now outside the lookahead window. South Merced Subcommittee still shows zero meeting rows. Produced the nothing-new report."
+  "notes": "Managed by the merced-agenda-watch cloud routine. seenAgendas maps Legistar meeting ID -> {body, date, agendaPublished, cancelled, reported}. 2026-12-05 run: 1 newly published agenda (City Council 12/7/2026, ID 1340083), flagged for Measure B tax-administration items (L.1-L.3) and a new Joint Powers Financing Authority resolution (L.4, Virginia Smith Trust Development Project infrastructure financing) under big-picture finance; full packet PDF exceeded the 10MB WebFetch limit so L.4 dollar/bond detail could not be confirmed. Planning Commission: no newly published agendas or cancellations; a new unposted meeting row appeared (PC 12/16/2026, ID 1470569) and was added to tracking with agendaPublished=false. All five subcommittees checked, no changes (South Merced still zero rows). CC 12/21 (1340084), PC 12/9 (1359975), PC 12/16 (1470569), and PC 12/23 (1359976) remain unpublished but within/near the lookahead window for the next run."
 }
