@@ -10,6 +10,7 @@ Generated automatically every Friday evening by a Claude Code cloud routine.
 
 ## Past reports
 
+- [2026-12-18](reports/2026-12-18.md)
 - [2026-12-12](reports/2026-12-12.md)
 - [2026-12-05](reports/2026-12-05.md)
 - [2026-11-28](reports/2026-11-28.md)
@@ -22,7 +23,6 @@ Generated automatically every Friday evening by a Claude Code cloud routine.
 - [2026-10-09](reports/2026-10-09.md)
 - [2026-10-04](reports/2026-10-04.md)
 - [2026-09-25](reports/2026-09-25.md)
-- [2026-09-21](reports/2026-09-21.md)
 
 Configuration lives in [spec.md](spec.md) — edit it to change what gets flagged,
 the report format, or which bodies are watched.
