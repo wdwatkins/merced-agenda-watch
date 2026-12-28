@@ -1,6 +1,6 @@
 # Merced Agenda Watch — report spec
 
-Last changed: 2026-09-25
+Last changed: 2026-12-28
 
 This file controls the weekly Merced Agenda Watch report. Edit it (by hand, or ask
 Claude) to change anything about the report. The recurring cloud routine reads this
@@ -48,6 +48,14 @@ subcommittee meetings in `state.json`'s `seenAgendas` the same way (body = the
 subcommittee's full name). These bodies meet irregularly with no fixed cadence —
 most weeks none of them will have anything new, and that's normal, not a gap.
 
+## Year boundary
+
+The DepartmentDetail pages show only the current calendar year. When the look-ahead window
+crosses into January, also read each body's next-year list, or January meetings are missed:
+`https://cityofmerced.legistar.com/Feed.ashx?M=DDC&ID=<id>&GUID=<guid>&Mode=Next%20Year`
+(same ID and GUID as the tables above). In January, use `Mode=Last%20Year` to look back at December.
+The feed lists meetings but not whether an agenda is posted; open each meeting's detail page for that.
+
 ## What counts as "new" this run
 
 - A meeting whose agenda has become **published** (row shows an "Agenda" or "Agenda Packet" link) since the last run.
@@ -87,6 +95,59 @@ any item with no pre-written staff recommendation that sets new policy direction
 
 ---
 
+## What happened — recaps of meetings already held
+
+Every run, also recap each watched meeting (City Council, Planning Commission, the five
+subcommittees) that has been **held since the last run**, plus any in `state.json`'s
+`recaps` with status `pending`. This applies even when no new agendas were posted.
+Skip cancelled meetings. If a video is not up yet, or transcription fails, set the
+meeting to `pending`, say so in the report, and retry on the next two runs before
+marking it `unavailable`.
+
+**How to get the transcript** (`tools/meeting_video.py`; run it with no arguments for usage)
+
+1. `videos` lists the city's recent YouTube uploads. Match on body and date in the title.
+   If two uploads share a title, use the one whose content matches the agenda.
+2. `index <clip>` lists each agenda item's Granicus start time and length. The clip ID is
+   in the meeting's Legistar "Video" link (`Video.aspx?Mode=Granicus&ID1=<clip>`). Some
+   meetings have no index; if so, transcribe the whole meeting.
+3. The YouTube clock usually differs from Granicus by a constant. Find it by transcribing a
+   short range around a known item and locating the clerk announcing it, then check it
+   against a second item late in the meeting. (12/21/2026 council: YouTube = Granicus + 680 s.)
+4. `transcribe` the open session: `transcribe --names <file> -- <video> <start> <end> <out dir>`.
+   Put the roster below and names from the agenda in the names file. Keep transcripts in
+   the scratchpad; do not commit them. Google may be busy, so run it in the background.
+   Finished chunks are cached, so rerunning the same command fills in only what failed.
+   The free tier allows 8 hours of video a day; if short, do flagged and long items first.
+
+**Accuracy rules**
+
+- Transcripts are AI-generated. Check names, dollar amounts and addresses against the
+  agenda or packet. If they conflict, use the agenda's figure and note the difference.
+- Speaker labels are often wrong. Check them against roll call and how the chair addresses people;
+  someone marked absent did not speak. If unsure, write "a councilmember" or "a commissioner".
+- Report a vote or motion only if it is audible in the transcript. Never infer an outcome.
+- Take item times from the Granicus index, not from the transcript's own timestamps.
+- If the tool prints a WARNING for part of an item, retry it, and if it persists say which
+  part may be missing.
+- Paraphrase by default. Quote only short passages that are clear in the transcript.
+  Attribute comments to officials by name only when the speaker is clear. Refer to members
+  of the public by role ("a resident"), not by name.
+
+**What to write up**
+
+- **Full write-up:** items that were flagged on the agenda or match an interest topic; items
+  that ran 20+ minutes; split votes, pulled consent items, and items continued or
+  changed from the staff recommendation.
+- **One line each:** other action items, with the outcome.
+- **Also note:** public comment themes, future agenda items requested by members, and any
+  correction to what an earlier report said about the item.
+
+**Council roster** (check after elections): Mayor Matthew Serratto; Mayor Pro Tem Sarah Boyle (D5);
+Darin Dupont (D1); Felipe Rojas-Flores (D2); Mike Harris (D3); Shane Smith (D4); Fue Xiong (D6).
+
+---
+
 ## Format
 
 Markdown. Neutral, factual, terse. Explain significance; do not editorialize beyond
@@ -108,13 +169,20 @@ check needed") rather than guessing.
    Collapse all closed-session items into one bullet. Cap 10 bullets per body; if more,
    add a final bullet summarizing the remainder. Include a section per subcommittee
    with a newly published agenda, per "Council subcommittees" above.
-5. **Footer** — next meeting date for each body and whether its agenda is posted yet;
+5. **What happened** — `## What happened: <Body> — <date> · [video](<YouTube URL>)` per recapped
+   meeting, with a one-line note that it is based on an AI transcript. For each full
+   write-up: a bold heading `<item #> <short subject> · <outcome> · <length>`, then up to
+   ~250 words on what staff presented, what members and the public raised, the decision
+   and vote, and what comes next. Then a `**Other items**` bullet list.
+   This section can be more detailed than the agenda sections.
+6. **Footer** — next meeting date for each body and whether its agenda is posted yet;
    source line (`City of Merced Legistar`); and `Spec last changed: <date from this file>`.
 
 ### Nothing-new run
 
 One short paragraph: no agendas posted since the last run; next meeting date for each
-body; whether their agendas are expected to post before next Friday. Then the footer line.
+body; whether their agendas are expected to post before next Friday. Then any "What happened"
+recaps, then the footer line.
 
 ---
 
@@ -127,5 +195,7 @@ body; whether their agendas are expected to post before next Friday. Then the fo
   favicon 📋. `state.json` holds the current `artifactUrl` — pass it as `url` so the
   same link updates in place. If publishing fails, note it in the run output and continue.
 - **Notification:** the routine run itself is the record; end the run with a one-line
-  summary (counts + flagged headlines).
+  summary (counts + flagged headlines + meetings recapped).
+- **State:** record recaps in `state.json` under `recaps`: Legistar meeting ID ->
+  {status: done | pending | unavailable, video, offsetSeconds, attempts}.
 - Email / Slack: not configured.

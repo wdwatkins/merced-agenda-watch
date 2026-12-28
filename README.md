@@ -3,6 +3,7 @@
 Weekly digest of new City of Merced **City Council** and **Planning Commission**
 meeting agendas — flagging annexations, street design / bike & pedestrian
 infrastructure, big-picture city finance, and General Plan Update items.
+Also recaps what happened at recent meetings, from AI transcripts of the city's videos.
 Generated automatically every Friday evening by a Claude Code cloud routine.
 
 **Latest report:** [latest.md](latest.md)
@@ -10,6 +11,7 @@ Generated automatically every Friday evening by a Claude Code cloud routine.
 
 ## Past reports
 
+- [2026-12-28](reports/2026-12-28.md) (test run, with meeting recaps)
 - [2026-12-25](reports/2026-12-25.md)
 - [2026-12-18](reports/2026-12-18.md)
 - [2026-12-12](reports/2026-12-12.md)
